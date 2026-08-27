@@ -1,0 +1,253 @@
+:root {
+    --primary: #000000;
+    --secondary: #1a1a2e;
+    --accent: #00d4ff;
+    --accent-alt: #b700ff;
+    --text-light: #ffffff;
+    --border-radius: 12px;
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a3f 50%, #0a0a0a 100%);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: slideDown 0.8s ease;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #00d4ff 0%, #b700ff 50%, #00d4ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+header p {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 300;
+}
+
+/* Clock Grid */
+.clock-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* Clock Card */
+.clock-card {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(183, 0, 255, 0.05) 100%);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: var(--border-radius);
+    padding: 40px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: var(--transition);
+    animation: slideUp 0.6s ease;
+}
+
+.clock-card:hover {
+    border-color: #00d4ff;
+    box-shadow: 0 10px 40px rgba(0, 212, 255, 0.2);
+    transform: translateY(-5px);
+}
+
+.city-flag {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.city-name {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #ffffff;
+}
+
+.country-name {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 20px;
+}
+
+.digital-time {
+    font-size: 3rem;
+    font-weight: 900;
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #00d4ff 0%, #b700ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 20px 0;
+    letter-spacing: 3px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0.8; }
+}
+
+.timezone-offset {
+    font-size: 0.85rem;
+    color: #00d4ff;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 212, 255, 0.2);
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Animations */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(0, 212, 255, 0.2);
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+footer span {
+    color: #00d4ff;
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    .clock-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .clock-card {
+        padding: 30px 20px;
+    }
+
+    .digital-time {
+        font-size: 2.2rem;
+    }
+
+    .city-name {
+        font-size: 1.1rem;
+    }
+
+    .city-flag {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+
+    .clock-card {
+        padding: 20px 15px;
+    }
+
+    .digital-time {
+        font-size: 1.8rem;
+        letter-spacing: 1px;
+    }
+
+    .city-name {
+        font-size: 1rem;
+    }
+
+    .city-flag {
+        font-size: 1.5rem;
+    }
+
+    .timezone-offset {
+        font-size: 0.75rem;
+    }
+}
+
+/* Scroll bar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(0, 212, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 212, 255, 0.3);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 212, 255, 0.5);
+}
